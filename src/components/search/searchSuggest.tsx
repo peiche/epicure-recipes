@@ -27,8 +27,10 @@ export default function SearchSuggest() {
 
     useEffect(() => {
         const timer = setTimeout(() => {
-            refine(inputValue);
-        }, 200);
+            // Only query Algolia once there's enough to suggest from;
+            // shorter input just clears any stale suggestions.
+            refine(inputValue.trim().length >= 3 ? inputValue : '');
+        }, 350);
         return () => clearTimeout(timer);
     }, [inputValue, refine]);
 
