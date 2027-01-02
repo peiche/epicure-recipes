@@ -13,7 +13,7 @@ import {
 import NextLink from "next/link";
 import theme from "../../themes/theme";
 import { Configure, InstantSearch } from "react-instantsearch";
-import { searchClient, searchIndexName } from "../../services/api/algolia";
+import { suggestSearchClient, searchIndexName } from "../../services/api/algolia";
 import SearchSuggest from "../search/searchSuggest";
 
 export default function Header() {
@@ -136,7 +136,7 @@ export default function Header() {
                             <InstantSearch
                                 // searchClient={searchClient}
                                 // indexName="recipe"
-                                searchClient={searchClient}
+                                searchClient={suggestSearchClient}
                                 indexName={searchIndexName}
                                 // routing={{
                                 //     router: createInstantSearchRouterNext({
